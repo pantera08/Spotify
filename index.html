@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://unpkg.com/jsmediatags@3.9.7/dist/jsmediatags.min.js"></script>
+</head>
+<body>
+    <div class="main-layout">
+        <!-- Left Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-music" id="sidebar-icon"></i>
+                <h1>Spotify</h1>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="sidebar-nav">
+                <div class="nav-item active" data-section="now-playing">
+                    <i class="fas fa-play-circle"></i>
+                    <span>Now Playing</span>
+                </div>
+                <div class="nav-item" data-section="queue">
+                    <i class="fas fa-list"></i>
+                    <span>Queue</span>
+                </div>
+                <div class="nav-item" data-section="liked">
+                    <i class="fas fa-heart"></i>
+                    <span>Liked Songs</span>
+                </div>
+                <div class="nav-item" data-section="playlist">
+                    <i class="fas fa-compact-disc"></i>
+                    <span>All Tracks</span>
+                </div>
+            </nav>
+
+            <!-- Upload Section -->
+            <div class="upload-section">
+                <label for="file-input" class="upload-btn">
+                    <i class="fas fa-plus"></i> Add Tracks
+                </label>
+                <input type="file" id="file-input" multiple accept="audio/*">
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="content">
+            <!-- Now Playing Section -->
+            <section id="now-playing" class="section active">
+                <div class="now-playing-display">
+                    <div class="album-art" id="album-art">
+                        <img id="nowplaying-art" src="" alt="Album art">
+                        <i class="fas fa-music nowplaying-icon"></i>
+                    </div>
+                    <h2 id="current-track-name">No track loaded</h2>
+                    <p id="current-track-time">0:00 / 0:00</p>
+                </div>
+            </section>
+
+            <!-- Queue Section -->
+            <section id="queue" class="section">
+                <h2>Queue</h2>
+                <div id="queue-list" class="track-list">
+                    <p class="empty-message">Queue is empty</p>
+                </div>
+            </section>
+
+            <!-- Liked Songs Section -->
+            <section id="liked" class="section">
+                <h2>Liked Songs</h2>
+                <div id="liked-list" class="track-list">
+                    <p class="empty-message">No liked songs yet</p>
+                </div>
+            </section>
+
+            <!-- All Tracks Section -->
+            <section id="playlist" class="section">
+                <h2>All Tracks</h2>
+                <div id="playlist-list" class="track-list">
+                    <p class="empty-message">No tracks added yet</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Bottom Player Control Bar -->
+    <div class="player-bar">
+        <div class="player-left">
+            <div class="track-info">
+                <div class="track-title" id="player-track-title">No track</div>
+                <div class="track-duration" id="player-track-duration">0:00</div>
+            </div>
+            <button id="like-btn" class="control-btn like-btn" title="Like this track">
+                <i class="far fa-heart"></i>
+            </button>
+        </div>
+
+        <div class="player-center">
+            <div class="controls">
+                <button id="shuffle-btn" class="control-btn" title="Toggle shuffle">
+                    <i class="fas fa-random"></i>
+                </button>
+                <button id="prev-btn" class="control-btn" title="Previous track">
+                    <i class="fas fa-step-backward"></i>
+                </button>
+                <button id="play-btn" class="control-btn play-btn" title="Play/Pause">
+                    <i class="fas fa-play"></i>
+                </button>
+                <button id="next-btn" class="control-btn" title="Next track">
+                    <i class="fas fa-step-forward"></i>
+                </button>
+                <button id="repeat-btn" class="control-btn" title="Toggle repeat">
+                    <i class="fas fa-redo"></i>
+                </button>
+            </div>
+
+            <div class="progress-container">
+                <span id="current-time">0:00</span>
+                <input type="range" id="progress-bar" class="progress-bar" min="0" max="100" value="0">
+                <span id="duration">0:00</span>
+            </div>
+        </div>
+
+        <div class="player-right">
+            <div class="volume-container">
+                <i class="fas fa-volume-up"></i>
+                <input type="range" id="volume-slider" class="volume-slider" min="0" max="100" value="70">
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden Audio Element -->
+    <audio id="audio-player"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
